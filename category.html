@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Prom Dresses — category prototype</title>
+
+  <!-- Prototype only. On Shopify self-host the fonts in assets/ (woff2 + @font-face) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Cinzel:wght@500&display=swap">
+
+  <!-- order matters: base → icons → components → sections → utilities -->
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/icons.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/section-header.css">
+  <link rel="stylesheet" href="assets/component-product-grid.css">
+  <link rel="stylesheet" href="assets/component-product-card.css">
+  <link rel="stylesheet" href="assets/section-collection.css">
+  <!-- utilities last, so a class like w-fit or lg:hidden always wins -->
+  <link rel="stylesheet" href="assets/lum-utilities.css">
+
+  <script src="assets/global.js" defer></script>
+  <script src="assets/dev-debug.js" defer></script>
+</head>
+<body>
+
+<!-- ============ HEADER  (sections/header.liquid) ============ -->
+<header class="lum-header">
+  <div class="lum-header__bar">
+    <div class="lum-container lum-header__inner">
+      <div class="flex items-center gap-3">
+        <button class="lum-header__menu-btn" type="button" aria-label="Menu">
+          <i class="lum-icon lum-icon--menu lum-icon--md"></i>
+        </button>
+        <a class="lum-logo" href="/" aria-label="Style &amp; Fashion home">
+          <span class="lum-logo__mark">S&amp;F</span>
+          <span class="lum-logo__name">Style&amp;Fashion<small>Your favorite store</small></span>
+        </a>
+      </div>
+
+      <form class="lum-search" role="search" action="/search">
+        <input class="lum-search__input" type="search" name="q" placeholder="Search Dress or Sku" aria-label="Search">
+        <button type="submit" aria-label="Search"><i class="lum-icon lum-icon--search lum-icon--sm"></i></button>
+      </form>
+
+      <div class="lum-header__actions">
+        <a class="lum-header__action" href="/cart" aria-label="Cart, 0 items">
+          <i class="lum-icon lum-icon--shopping-bag lum-icon--md"></i>
+          <span class="lum-header__count">0</span>
+        </a>
+        <span class="lum-header__sep" aria-hidden="true"></span>
+        <a class="lum-header__action" href="/account" aria-label="Account">
+          <i class="lum-icon lum-icon--user lum-icon--md"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="lum-container lum-header__search-row">
+      <form class="lum-search" role="search" action="/search">
+        <input class="lum-search__input" type="search" name="q" placeholder="Search Dress or Sku" aria-label="Search">
+        <button type="submit" aria-label="Search"><i class="lum-icon lum-icon--search lum-icon--sm"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="lum-nav" aria-label="Main">
+    <ul class="lum-container lum-nav__list">
+      <li><a class="lum-nav__link" href="#" aria-current="page">Prom</a></li>
+      <li><a class="lum-nav__link" href="#">Evening</a></li>
+      <li><a class="lum-nav__link" href="#">Cocktail</a></li>
+      <li><a class="lum-nav__link" href="#">Contemporary</a></li>
+      <li><a class="lum-nav__link" href="#">Wedding</a></li>
+      <li><a class="lum-nav__link" href="#">Homecoming</a></li>
+      <li><a class="lum-nav__link" href="#">Mother of the Bride</a></li>
+      <li><a class="lum-nav__link" href="#">Wedding Guest</a></li>
+      <li><a class="lum-nav__link" href="#">Holiday</a></li>
+      <li><a class="lum-nav__link" href="#">Kids &amp; Girls</a></li>
+      <li><a class="lum-nav__link" href="#">Pageant</a></li>
+      <li><a class="lum-nav__link" href="#">Collections</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ COLLECTION HEAD  (sections/main-collection.liquid) ============ -->
+  <section class="lum-container lum-collection__head">
+    <nav class="lum-breadcrumb" aria-label="Breadcrumb">
+      <ol class="lum-breadcrumb__list">
+        <li class="lum-breadcrumb__item">
+          <a class="lum-breadcrumb__link" href="/">Home</a>
+          <i class="lum-icon lum-icon--chevron-right lum-icon--xs lum-breadcrumb__sep" aria-hidden="true"></i>
+        </li>
+        <li class="lum-breadcrumb__item"><span class="lum-breadcrumb__current" aria-current="page">Collection</span></li>
+      </ol>
+    </nav>
+    <h1 class="lum-h-md lum-collection__title">All Prom Dresses</h1>
+  </section>
+
+  <nav class="lum-subnav" aria-label="Prom categories">
+    <ul class="lum-container lum-subnav__list">
+      <li><a class="lum-subnav__link" href="#">Best Selling Prom</a></li>
+      <li><a class="lum-subnav__link" href="#">After Prom</a></li>
+      <li><a class="lum-subnav__link" href="#">Signature Luxury Prom</a></li>
+      <li><a class="lum-subnav__link" href="#">Long Prom</a></li>
+      <li><a class="lum-subnav__link" href="#">Junior Prom</a></li>
+      <li><a class="lum-subnav__link" href="#">Simple Prom</a></li>
+      <li><a class="lum-subnav__link" href="#">Unique Prom</a></li>
+      <li><a class="lum-subnav__link" href="#">Prom Under $500</a></li>
+    </ul>
+  </nav>
+
+  <div class="lum-toolbar">
+    <div class="lum-container lum-toolbar__inner">
+      <div class="lum-toolbar__group lum-toolbar__group--filters">
+        <button class="lum-toolbar__btn" type="button">Color <i class="lum-icon lum-icon--chevron-down"></i></button>
+        <button class="lum-toolbar__btn" type="button">Print Type <i class="lum-icon lum-icon--chevron-down"></i></button>
+        <button class="lum-toolbar__btn" type="button">Price <i class="lum-icon lum-icon--chevron-down"></i></button>
+        <button class="lum-toolbar__btn" type="button">Length <i class="lum-icon lum-icon--chevron-down"></i></button>
+      </div>
+      <span class="lum-toolbar__count lg:hidden">60 results</span>
+      <div class="lum-toolbar__group">
+        <button class="lum-toolbar__btn" type="button" data-filter-open aria-controls="all-filters" aria-expanded="false">
+          <i class="lum-icon lum-icon--filter"></i> All Filter
+        </button>
+        <button class="lum-toolbar__btn" type="button">
+          <i class="lum-icon lum-icon--sort"></i> Sort By
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PRODUCT GRID ============
+       Columns: 2 → 3 → 4 → 5 (≈2200) → 6 (≈2700), by the grid's own width.
+       Per-section override, e.g. style="--cols-desktop:3"                    -->
+  <section class="lum-container lum-container--flush lum-pgrid-wrap" aria-label="Products">
+    <ul class="lum-pgrid" id="product-grid"></ul>
+  </section>
+
+  <div class="lum-container lum-collection__foot">
+    <span class="lum-text-xs lum-muted">Showing 60 of 412</span>
+    <nav class="lum-pager" aria-label="Pagination">
+      <ul class="lum-pager__list">
+        <li class="lum-pager__item" data-role="prev">
+          <span class="lum-pager__edge" aria-disabled="true"><i class="lum-icon lum-icon--chevron-left lum-icon--sm"></i> Previous</span>
+        </li>
+        <li class="lum-pager__item" data-role="page" data-keep aria-current="page"><span class="lum-pager__link">1</span></li>
+        <li class="lum-pager__item" data-role="page" data-keep><a class="lum-pager__link" href="?page=2">2</a></li>
+        <li class="lum-pager__item" data-role="page"><a class="lum-pager__link" href="?page=3">3</a></li>
+        <li class="lum-pager__item"><span class="lum-pager__gap">…</span></li>
+        <li class="lum-pager__item" data-role="page" data-keep><a class="lum-pager__link" href="?page=7">7</a></li>
+        <li class="lum-pager__item" data-role="next">
+          <a class="lum-pager__edge" href="?page=2">Next <i class="lum-icon lum-icon--chevron-right lum-icon--sm"></i></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<!-- ============ ALL FILTER DRAWER  (FLumera lum-fdrawer; side panel on desktop) ============ -->
+<div class="lum-fdrawer lum-fdrawer--side" id="all-filters" data-filter-drawer aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="all-filters-title">
+  <button class="lum-fdrawer__backdrop" type="button" data-filter-close aria-label="Close filters"></button>
+  <div class="lum-fdrawer__panel">
+    <div class="lum-fdrawer__handle"></div>
+    <div class="lum-fdrawer__header">
+      <div class="lum-fdrawer__title-wrap">
+        <i class="lum-icon lum-icon--filter lum-icon--md"></i>
+        <h2 class="lum-fdrawer__title" id="all-filters-title">Filters</h2>
+      </div>
+      <button class="lum-fdrawer__close" type="button" data-filter-close aria-label="Close">
+        <i class="lum-icon lum-icon--close lum-icon--md"></i>
+      </button>
+    </div>
+
+    <div class="lum-fdrawer__content">
+      <div class="lum-accordion">
+        <!-- price -->
+        <div class="lum-accordion__item" data-accordion-item data-open>
+          <button class="lum-accordion__summary" type="button" data-accordion-toggle aria-expanded="true">
+            Price <i class="lum-icon lum-icon--chevron-right lum-icon--xs lum-accordion__caret"></i>
+          </button>
+          <div class="lum-accordion__body"><div class="lum-accordion__inner"><div class="lum-accordion__details">
+            <div class="lum-range" data-range data-min="0" data-max="2000">
+              <div class="lum-range__fields">
+                <label class="lum-range__field"><span class="lum-range__field-label">From</span><input class="lum-range__input" type="number" data-range-from value="200"><span class="lum-range__suffix">$</span></label>
+                <label class="lum-range__field"><span class="lum-range__field-label">To</span><input class="lum-range__input" type="number" data-range-to value="1500"><span class="lum-range__suffix">$</span></label>
+              </div>
+              <div class="lum-range__slider">
+                <div class="lum-range__rail"></div>
+                <div class="lum-range__fill" data-range-fill></div>
+                <div class="lum-range__thumbs">
+                  <input type="range" data-range-min min="0" max="2000" value="200" aria-label="Minimum price">
+                  <input type="range" data-range-max min="0" max="2000" value="1500" aria-label="Maximum price">
+                </div>
+              </div>
+              <div class="lum-range__ends"><span class="lum-range__end">Lowest</span><span class="lum-range__end">Highest</span></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <!-- designer, with live search -->
+        <div class="lum-accordion__item" data-accordion-item data-open>
+          <button class="lum-accordion__summary" type="button" data-accordion-toggle aria-expanded="true">
+            Designer <i class="lum-icon lum-icon--chevron-right lum-icon--xs lum-accordion__caret"></i>
+          </button>
+          <div class="lum-accordion__body"><div class="lum-accordion__inner"><div class="lum-accordion__details" data-fsearch>
+            <label class="lum-fsearch">
+              <i class="lum-icon lum-icon--search lum-icon--sm lum-fsearch__icon"></i>
+              <input class="lum-fsearch__input" type="search" placeholder="Search designer" data-fsearch-input>
+            </label>
+            <div class="lum-fsearch-list">
+              <label class="lum-check lum-fsearch-list__row" data-fsearch-item><span class="lum-check__label">Designer One</span><input class="lum-check__input" type="checkbox"><span class="lum-check__box"></span></label>
+              <label class="lum-check lum-fsearch-list__row" data-fsearch-item><span class="lum-check__label">Designer Two</span><input class="lum-check__input" type="checkbox" checked><span class="lum-check__box"></span></label>
+              <label class="lum-check lum-fsearch-list__row" data-fsearch-item><span class="lum-check__label">Designer Three</span><input class="lum-check__input" type="checkbox"><span class="lum-check__box"></span></label>
+              <label class="lum-check lum-fsearch-list__row" data-fsearch-item><span class="lum-check__label">Designer Four</span><input class="lum-check__input" type="checkbox"><span class="lum-check__box"></span></label>
+            </div>
+            <p class="lum-fsearch__empty" data-fsearch-empty hidden>No designer found</p>
+          </div></div></div>
+        </div>
+
+        <!-- colour -->
+        <div class="lum-accordion__item" data-accordion-item>
+          <button class="lum-accordion__summary" type="button" data-accordion-toggle aria-expanded="false">
+            Color <i class="lum-icon lum-icon--chevron-right lum-icon--xs lum-accordion__caret"></i>
+          </button>
+          <div class="lum-accordion__body"><div class="lum-accordion__inner"><div class="lum-accordion__details">
+            <div class="lum-swatches flex flex-wrap gap-3">
+              <button class="lum-swatch" type="button" style="--_c:#1530d0" aria-pressed="false"><span class="lum-swatch__chip"></span><span class="lum-text-2xs">Royal</span></button>
+              <button class="lum-swatch" type="button" style="--_c:#5ec98b" aria-pressed="false"><span class="lum-swatch__chip"></span><span class="lum-text-2xs">Mint</span></button>
+              <button class="lum-swatch" type="button" style="--_c:#d63384" aria-pressed="false"><span class="lum-swatch__chip"></span><span class="lum-text-2xs">Fuchsia</span></button>
+              <button class="lum-swatch" type="button" style="--_c:#111" aria-pressed="false"><span class="lum-swatch__chip"></span><span class="lum-text-2xs">Black</span></button>
+              <button class="lum-swatch" type="button" style="--_c:#f4efe6" aria-pressed="false"><span class="lum-swatch__chip"></span><span class="lum-text-2xs">Ivory</span></button>
+            </div>
+          </div></div></div>
+        </div>
+
+        <!-- in stock -->
+        <div class="lum-accordion__item" data-accordion-item>
+          <button class="lum-accordion__summary" type="button" data-accordion-toggle aria-expanded="false">
+            Availability <i class="lum-icon lum-icon--chevron-right lum-icon--xs lum-accordion__caret"></i>
+          </button>
+          <div class="lum-accordion__body"><div class="lum-accordion__inner"><div class="lum-accordion__details">
+            <label class="lum-switch"><span class="lum-switch__label">In stock only</span><input class="lum-switch__input" type="checkbox"><span class="lum-switch__track"><span class="lum-switch__thumb"></span></span></label>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lum-fdrawer__footer">
+      <button class="lum-fdrawer__clear" type="button"><i class="lum-icon lum-icon--clear lum-icon--sm"></i> Clear all</button>
+      <button class="lum-fdrawer__apply" type="button" data-filter-close>Show 60 results</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRODUCT CARD  (snippets/product-card.liquid) ============
+     In Liquid the placeholder <svg> becomes:
+       <img src="{{ product.featured_media | image_url: width: 600 }}"
+            srcset="{{ product.featured_media | image_url: width: 360 }} 360w,
+                    {{ product.featured_media | image_url: width: 600 }} 600w,
+                    {{ product.featured_media | image_url: width: 900 }} 900w,
+                    {{ product.featured_media | image_url: width: 1200 }} 1200w"
+            sizes="(min-width: 2700px) 17vw, (min-width: 2200px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            width="…" height="…" loading="lazy" alt="{{ product.featured_media.alt | escape }}">
+-->
+<template id="tpl-pcard">
+  <li class="lum-pcard">
+    <div class="lum-pcard__swatches" data-slot="swatches"></div>
+    <div class="lum-media lum-pcard__media" data-slot="media"></div>
+    <div class="lum-pcard__body">
+      <p class="lum-pcard__brand" data-slot="brand"></p>
+      <h3 class="lum-pcard__title"><a class="lum-pcard__link" href="#" data-slot="title"></a></h3>
+      <p class="lum-pcard__price"><span data-slot="price"></span></p>
+    </div>
+  </li>
+</template>
+
+<!-- placeholder silhouettes (prototype only) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ph-gown" viewBox="0 0 100 160">
+    <ellipse cx="50" cy="13" rx="8" ry="9" fill="#3a2a22"/><circle cx="50" cy="15" r="6" fill="#e7c3a5"/>
+    <path d="M47 21h6v8h-6z" fill="#e7c3a5"/>
+    <path d="M40 30 Q36 48 33 62 M60 30 Q64 48 67 62" stroke="#e7c3a5" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M41 29 Q50 27 59 29 L60 52 Q61 58 58 62 L86 152 Q50 160 14 152 L42 62 Q39 58 40 52 Z" fill="currentColor"/>
+    <path d="M58 62 L86 152 Q70 156 60 156 Z" fill="#000" opacity=".12"/>
+  </symbol>
+  <symbol id="ph-mini" viewBox="0 0 100 160">
+    <ellipse cx="50" cy="13" rx="8" ry="9" fill="#3a2a22"/><circle cx="50" cy="15" r="6" fill="#e7c3a5"/>
+    <path d="M47 21h6v8h-6z" fill="#e7c3a5"/>
+    <path d="M40 30 Q36 48 34 62 M60 30 Q64 48 66 62" stroke="#e7c3a5" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M44 96 L42 150 M56 96 L58 150" stroke="#e7c3a5" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M41 29 Q50 27 59 29 L60 52 Q61 58 58 62 L70 100 Q50 106 30 100 L42 62 Q39 58 40 52 Z" fill="currentColor"/>
+    <path d="M58 62 L70 100 Q64 102 60 102 Z" fill="#000" opacity=".12"/>
+  </symbol>
+</svg>
+
+<!-- prototype data: fills the grid from the template above. Shopify: {% for product in collection.products %}{% render 'product-card' %} -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var tpl = document.getElementById('tpl-pcard');
+  var grid = document.getElementById('product-grid');
+  var colours = ['#7fa8d8','#1b1b1b','#d8c0a0','#5a4a2a','#f1ece4','#ffffff','#e59ab0','#b8322e','#2f4a7a','#6c8f6a','#c9a3d6','#e8d27a'];
+  var brands = ['Designer One','Designer Two','Designer Three','Designer Four'];
+  var names = ['Strapless Floral Ball Gown','Off-Shoulder Slit Gown','Beaded Mermaid Gown','Sequin Overskirt Gown','Ruffled Tiered Mini Dress','Embellished Satin Mini Dress'];
+  var sw = ['#1530d0','#5ec98b','#4fd1c5','#d63384','#e0d23f'];
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < 60; i++) {
+    var card = tpl.content.firstElementChild.cloneNode(true);
+    var q = function (s) { return card.querySelector('[data-slot="' + s + '"]'); };
+    var more = [2, 2, 0, 25, 10][i % 5];
+    q('swatches').innerHTML = sw.map(function (c) { return '<span class="lum-pcard__swatch" style="--c:' + c + '"></span>'; }).join('') +
+      (more ? '<span class="lum-pcard__more">+' + more + '</span>' : '');
+    q('media').innerHTML = '<svg viewBox="0 0 100 160" role="img" aria-label="Product photo placeholder"><use href="#' + (i % 3 === 2 ? 'ph-mini' : 'ph-gown') + '" style="color:' + colours[i % colours.length] + '"/></svg>';
+    q('brand').textContent = brands[i % 4];
+    q('title').textContent = names[i % names.length] + ' ' + (52060 + i);
+    q('price').textContent = '$' + (320 + (i * 137) % 900);
+    frag.appendChild(card);
+  }
+  grid.appendChild(frag);
+});
+</script>
+</body>
+</html>

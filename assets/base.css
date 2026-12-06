@@ -1,0 +1,262 @@
+/* ==========================================================================
+   base.css — foundation: scaling rule, tokens, reset, typography, container.
+   Load first, on every page (in Shopify: layout/theme.liquid).
+
+   THE SCALING RULE ("پیشنهاد دکتر")
+   --------------------------------
+   - The design is drawn at 1920px.
+   - Up to 1920 the root font-size is the browser default (16px). Mobile/desktop
+     differences are handled by the breakpoints exactly like FLumera.
+   - Above 1920 the root grows with the viewport: 1920 → 16px, 2560 → 21.3px,
+     3840 → 32px. Everything written in rem grows with it: text, icons, the
+     search box, header height, buttons, paddings, gaps.
+   - Images do NOT grow. Their width comes from grid columns, and product grids
+     add columns on wide screens (see component-product-grid.css).
+
+   HOW TO WRITE SIZES
+   ------------------
+   - Anything that should scale: rem  (px / 16 → 24px = 1.5rem).
+   - Hairlines (1px borders, dividers): px, so they stay crisp.
+   - @media / @container queries: px (rem there is always 16px anyway).
+   - Image widths: never rem — let the grid / container decide.
+   ========================================================================== */
+
+:root {
+  /* ---- scaling ---- */
+  --lum-design-width: 1920;           /* documentation; the rule below uses 1920/16 = 120 */
+  --lum-root-max: 200%;               /* cap for the root (200% = 32px). Lower it to e.g. 150% (24px) to cap */
+
+  /* ---- colours (FLumera palette — replace the primary ramp with this brand's colour) ---- */
+  --lum-primary-1: #ecf7ee;
+  --lum-primary-2: #c5e8cd;
+  --lum-primary-3: #9ed8ad;
+  --lum-primary-4: #74c78d;
+  --lum-primary-5: #41b66c;
+  --lum-primary-6: #15ae5c;
+  --lum-primary-7: #11974f;
+  --lum-primary-8: #086a36;
+  --lum-primary-9: #03411f;
+  --lum-primary-10: #011c0a;
+  --lum-primary: var(--lum-primary-6);
+  --lum-primary-ring: rgb(21 174 92 / .15);   /* focus / hover glow; keep in sync with --lum-primary */
+
+  --lum-danger: #ff6666;
+  --lum-success: #12b76a;
+  --lum-star: #faad14;
+  --lum-shop: #5433eb;
+  --lum-shop-dot: #5a31f4;
+  --lum-info: #0c8ce9;
+
+  --lum-n-1000: #000000;
+  --lum-n-900: #091e42;
+  --lum-n-800: #172b4d;
+  --lum-n-700: #253858;
+  --lum-n-600: #344563;
+  --lum-n-500: #42526e;
+  --lum-n-400: #505f79;
+  --lum-n-300: #5e6c84;
+  --lum-n-200: #6b778c;
+  --lum-n-100: #7a869a;
+  --lum-n-90: #8993a4;
+  --lum-n-80: #97a0af;
+  --lum-n-70: #a5adba;
+  --lum-n-60: #b3bac5;
+  --lum-n-50: #c1c7d0;
+  --lum-n-40: #dfe1e6;
+  --lum-n-30: #ebecf0;
+  --lum-n-20: #f4f5f7;
+  --lum-n-10: #fafbfc;
+  --lum-n-0: #ffffff;
+  --lum-border: var(--lum-n-30);
+  --lum-surface: #f4f4f4;            /* product card background in the design */
+
+  /* ---- fonts ---- */
+  --lum-font: 'Inter', 'Open Sans', system-ui, sans-serif;
+  --lum-font-display: 'Cinzel', Georgia, serif;   /* brand names on cards; swap for the real brand font */
+  --lum-w-body: 500;
+  --lum-w-heading: 700;
+
+  /* ---- type scale: FLumera sizes, in rem (px value in the comment) ----
+     mobile (< 1024)                                                         */
+  --lum-heading-md: 1.2656rem;   --lum-h-heading-md: 2.25rem;  /* 20.25 / 36 */
+  --lum-heading-xs: 1rem;        --lum-h-heading-xs: 2rem;     /* 16 / 32 */
+
+  --lum-text-lg: 1rem;           --lum-text-lg-lh: 2rem;       /* 16 / 32 */
+  --lum-text-md: 0.8888rem;      --lum-text-md-lh: 1.75rem;    /* 14.22 / 28 */
+  --lum-text-sm: 0.79rem;        --lum-text-sm-lh: 1.5rem;     /* 12.64 / 24 */
+  --lum-text-xs: 0.7025rem;      --lum-text-xs-lh: 1.25rem;    /* 11.24 / 20 */
+  --lum-text-xxs: 0.6244rem;     --lum-text-xxs-lh: 0.75rem;   /* 9.99 / 12 */
+  --lum-text-xxxs: 0.555rem;     --lum-text-xxxs-lh: 0.75rem;  /* 8.88 / 12 */
+
+  --lum-h-lg: 1.4238rem;         --lum-h-lg-lh: 2.5rem;  --lum-h-lg-w: 700;  /* 22.78 / 40 */
+  --lum-h-md: 1.2656rem;         --lum-h-md-lh: 2.25rem;       /* 20.25 / 36 */
+  --lum-h-sm: 1.125rem;          --lum-h-sm-lh: 2rem;          /* 18 / 32 */
+  --lum-h-xs: 1rem;              --lum-h-xs-lh: 2rem;          /* 16 / 32 */
+  --lum-h-xxs: 0.8888rem;        --lum-h-xxs-lh: 1.75rem;      /* 14.22 / 28 */
+
+  /* ---- layout ---- */
+  --lum-container: 120rem;       /* 1920 at 16px; grows with the root so the proportions stay the same */
+  --lum-container-narrow: 96rem; /* 1536 — FLumera's old container */
+  --lum-container-text: 45rem;   /* 720 — articles, policies */
+  --lum-gutter: 1rem;            /* page side padding (16) */
+  --lum-containr: var(--lum-container); /* old FLumera name (typo), kept so copied markup still works */
+
+  /* breakpoints, for JS (matchMedia) — CSS uses raw px */
+  --lum-b-xs: 400px;
+  --lum-b-sm: 520px;
+  --lum-b-md: 768px;
+  --lum-b-lg: 1024px;
+  --lum-b-xl: 1280px;
+  --lum-b-2xl: 1536px;
+  --lum-b-3xl: 1800px;
+  --lum-b-4xl: 2200px;
+  --lum-b-5xl: 2700px;
+
+  /* ---- icons ---- */
+  --lum-icon-xs: 0.75rem;        /* 12 */
+  --lum-icon-sm: 1rem;           /* 16 */
+  --lum-icon-md: 1.25rem;        /* 20 */
+  --lum-icon-lg: 1.5rem;         /* 24 */
+  --lum-icon-xl: 1.75rem;        /* 28 */
+
+  /* ---- shape & motion ---- */
+  --lum-radius-sm: 0.25rem;      /* 4 */
+  --lum-radius: 0.5rem;          /* 8 */
+  --lum-radius-lg: 0.75rem;      /* 12 */
+  --lum-radius-xl: 1rem;         /* 16 */
+  --lum-ring: 0 0 0 0.1875rem var(--lum-primary-ring);  /* 3px glow */
+  --lum-ease: .2s ease;
+  --lum-z-header: 100;
+  --lum-z-overlay: 1000;
+}
+
+/* desktop (>= 1024): FLumera desktop sizes */
+@media (min-width: 1024px) {
+  :root {
+    --lum-heading-md: 2.0275rem;   --lum-h-heading-md: 3.5rem;   /* 32.44 / 56 */
+    --lum-heading-xs: 1.2656rem;   --lum-h-heading-xs: 2rem;     /* 20.25 / 32 */
+
+    --lum-text-lg: 1.125rem;       --lum-text-lg-lh: 2.25rem;    /* 18 / 36 */
+    --lum-text-md: 1rem;           --lum-text-md-lh: 2rem;       /* 16 / 32 */
+    --lum-text-sm: 0.8888rem;      --lum-text-sm-lh: 1.5rem;     /* 14.22 / 24 */
+    --lum-text-xs: 0.79rem;        --lum-text-xs-lh: 1.25rem;    /* 12.64 / 20 */
+    --lum-text-xxs: 0.7025rem;     --lum-text-xxs-lh: 1rem;      /* 11.24 / 16 */
+    --lum-text-xxxs: 0.6244rem;    --lum-text-xxxs-lh: 0.75rem;  /* 9.99 / 12 */
+
+    --lum-h-lg: 2.5656rem;         --lum-h-lg-lh: 4.5rem;  --lum-h-lg-w: 900;  /* 41.05 / 72 */
+    --lum-h-md: 2.0275rem;         --lum-h-md-lh: 3.5rem;        /* 32.44 / 56 */
+    --lum-h-sm: 1.4238rem;         --lum-h-sm-lh: 2.5rem;        /* 22.78 / 40 */
+    --lum-h-xs: 1.2656rem;         --lum-h-xs-lh: 2.25rem;       /* 20.25 / 36 */
+    --lum-h-xxs: 1.125rem;         --lum-h-xxs-lh: 2rem;         /* 18 / 32 */
+
+    --lum-gutter: 1.5rem;          /* 24 */
+  }
+}
+
+/* ---------- the scaling rule ---------- */
+html {
+  /* 100% = browser default (respects the user's font-size setting).
+     100vw / 120 = 16px at 1920. Grows after that, until --lum-root-max. */
+  font-size: clamp(100%, calc(100vw / 120), var(--lum-root-max));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ---------- reset (FLumera's, plus a few safe defaults) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, svg, video, picture { display: block; max-inline-size: 100%; }
+img { block-size: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { border: none; background: transparent; cursor: pointer; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: var(--lum-font);
+  font-weight: 400;
+  font-size: var(--lum-text-md);
+  line-height: var(--lum-text-md-lh);
+  color: var(--lum-n-1000);
+  background: var(--lum-n-0);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible { outline: 2px solid var(--lum-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.pointer { cursor: pointer; }
+.sr-only {
+  position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- borders & colour helpers (FLumera) ---------- */
+.lum-primary-border   { border: 1px solid var(--lum-border); }
+.lum-primary-border-t { border-block-start: 1px solid var(--lum-border); }
+.lum-primary-border-b { border-block-end: 1px solid var(--lum-border); }
+.lum-primary-border-s { border-inline-start: 1px solid var(--lum-border); }
+.lum-primary-border-e { border-inline-end: 1px solid var(--lum-border); }
+.text-primary { color: var(--lum-primary) !important; }
+
+/* ---------- typography classes (same names as FLumera) ---------- */
+.lum-text-lg, .lum-text-md, .lum-text-sm,
+.lum-text-xs, .lum-text-2xs, .lum-text-3xs {
+  font-family: var(--lum-font);
+  font-weight: var(--lum-w-body);
+}
+.lum-h-lg, .lum-h-md, .lum-h-sm, .lum-h-xs, .lum-h-2xs,
+.lum-heading-md, .lum-heading-xs {
+  font-family: var(--lum-font);
+  font-weight: var(--lum-w-heading);
+}
+.lum-bold { font-weight: var(--lum-w-heading); }
+
+.lum-heading-md { font-size: var(--lum-heading-md); line-height: var(--lum-h-heading-md); }
+.lum-heading-xs { font-size: var(--lum-heading-xs); line-height: var(--lum-h-heading-xs); }
+
+.lum-text-lg  { font-size: var(--lum-text-lg);   line-height: var(--lum-text-lg-lh); }
+.lum-text-md  { font-size: var(--lum-text-md);   line-height: var(--lum-text-md-lh); }
+.lum-text-sm  { font-size: var(--lum-text-sm);   line-height: var(--lum-text-sm-lh); }
+.lum-text-xs  { font-size: var(--lum-text-xs);   line-height: var(--lum-text-xs-lh); }
+.lum-text-2xs { font-size: var(--lum-text-xxs);  line-height: var(--lum-text-xxs-lh); }
+.lum-text-3xs { font-size: var(--lum-text-xxxs); line-height: var(--lum-text-xxxs-lh); }
+
+.lum-h-lg  { font-size: var(--lum-h-lg);  line-height: var(--lum-h-lg-lh); font-weight: var(--lum-h-lg-w); }
+.lum-h-md  { font-size: var(--lum-h-md);  line-height: var(--lum-h-md-lh); }
+.lum-h-sm  { font-size: var(--lum-h-sm);  line-height: var(--lum-h-sm-lh); }
+.lum-h-xs  { font-size: var(--lum-h-xs);  line-height: var(--lum-h-xs-lh); }
+.lum-h-2xs { font-size: var(--lum-h-xxs); line-height: var(--lum-h-xxs-lh); }
+
+/* new helpers for this design */
+.lum-font-display { font-family: var(--lum-font-display); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.lum-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lum-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.lum-nowrap { white-space: nowrap; }
+.lum-muted { color: var(--lum-n-300); }
+
+/* ---------- container ---------- */
+.lum-container {
+  inline-size: 100%;
+  max-inline-size: var(--lum-container);
+  margin-inline: auto;
+  padding-inline: var(--lum-gutter);
+}
+.lum-container--narrow { max-inline-size: var(--lum-container-narrow); }
+.lum-container--text   { max-inline-size: var(--lum-container-text); }
+.lum-container--flush  { padding-inline: 0; }
+
+/* full-bleed band: background/borders reach the screen edges, content sits in a .lum-container */
+.lum-band { inline-size: 100%; }
+.lum-band--line { border-block-end: 1px solid var(--lum-border); }
+
+/* media box: fixed aspect ratio, image fills it. Width always comes from the parent. */
+.lum-media { position: relative; aspect-ratio: var(--ratio, 5 / 7); overflow: hidden; background: var(--lum-surface); }
+.lum-media > img, .lum-media > video, .lum-media > svg {
+  position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: var(--fit, cover);
+}

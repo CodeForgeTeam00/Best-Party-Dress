@@ -1,0 +1,313 @@
+/*-------------------- Icon utilities -------------------- */
+
+.lum-icon {
+  --icon-size: var(--lum-icon-lg);
+  display: inline-block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background-color: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.lum-icon--xs {
+  --icon-size: var(--lum-icon-xs);
+}
+
+.lum-icon--sm {
+  --icon-size: var(--lum-icon-sm);
+}
+
+.lum-icon--md {
+  --icon-size: var(--lum-icon-md);
+}
+
+.lum-icon--lg {
+  --icon-size: var(--lum-icon-lg);
+}
+
+.lum-icon--xl {
+  --icon-size: var(--lum-icon-xl);
+}
+
+@media screen and (min-width: 1024px) {
+  .lum-lg-icon--xs {
+    --icon-size: var(--lum-icon-xs);
+  }
+
+  .lum-lg-icon--sm {
+    --icon-size: var(--lum-icon-sm);
+  }
+
+  .lum-lg-icon--md {
+    --icon-size: var(--lum-icon-md);
+  }
+
+  .lum-lg-icon--lg {
+    --icon-size: var(--lum-icon-lg);
+  }
+
+  .lum-lg-icon--xl {
+    --icon-size: var(--lum-icon-xl);
+  }
+
+}
+.lum-icon--download{
+  -webkit-mask-image: url("./download.svg");
+  mask-image: url("./download.svg");
+}
+.lum-icon--upload{
+  -webkit-mask-image: url("./upload.svg");
+  mask-image: url("./upload.svg");
+}
+.lum-icon--monitor{
+  -webkit-mask-image: url("./monitor.svg");
+  mask-image: url("./monitor.svg");
+}
+.lum-icon--marker-pin{
+  -webkit-mask-image: url("./marker-pin.svg");
+  mask-image: url("./marker-pin.svg");
+}
+.lum-icon--logout {
+  -webkit-mask-image: url("./logout.svg");
+  mask-image: url("./logout.svg");
+}
+
+.lum-icon--home {
+  -webkit-mask-image: url("./home.svg");
+  mask-image: url("./home.svg");
+}
+.lum-icon--minus {
+  -webkit-mask-image: url("./minus.svg");
+  mask-image: url("./minus.svg");
+}
+.lum-icon--plus {
+  -webkit-mask-image: url("./plus.svg");
+  mask-image: url("./plus.svg");
+}
+.lum-icon--refresh {
+  -webkit-mask-image: url("./refresh.svg");
+  mask-image: url("./refresh.svg");
+}
+.lum-icon--shopping-bag {
+  -webkit-mask-image: url("./shopping-bag.svg");
+  mask-image: url("./shopping-bag.svg");
+}
+.lum-icon--star {
+  -webkit-mask-image: url("./star.svg");
+  mask-image: url("./star.svg");
+}
+.lum-icon--discount {
+  -webkit-mask-image: url("./discount.svg");
+  mask-image: url("./discount.svg");
+}
+
+.lum-icon--cloud-upload {
+  -webkit-mask-image: url("./cloud-upload.svg");
+  mask-image: url("./cloud-upload.svg");
+}
+
+.lum-icon--file-add {
+  -webkit-mask-image: url("./file-add.svg");
+  mask-image: url("./file-add.svg");
+}
+.lum-icon--balance {
+  -webkit-mask-image: url("./balance.svg");
+  mask-image: url("./balance.svg");
+}
+
+.lum-icon--dislike {
+  -webkit-mask-image: url("./dislike.svg");
+  mask-image: url("./dislike.svg");
+}
+
+.lum-icon--like {
+  -webkit-mask-image: url("./like.svg");
+  mask-image: url("./like.svg");
+}
+.lum-icon--square-star-1{
+  -webkit-mask-image: url("./star-1.svg");
+  mask-image: url("./star-1.svg");
+}
+.lum-icon--square-star-0{
+  -webkit-mask-image: url("./star-0.svg");
+  mask-image: url("./star-0.svg");
+}
+.lum-icon--square-pen{
+  -webkit-mask-image: url("./square-pen.svg");
+  mask-image: url("./square-pen.svg");
+}
+.lum-icon--Shop{
+  -webkit-mask-image: url("./shop-icon.svg");
+  mask-image: url("./shop-icon.svg");
+}
+.lum-icon--copy {
+  -webkit-mask-image: url("./copy.svg");
+  mask-image: url("./copy.svg");
+}
+
+.lum-icon--share {
+  -webkit-mask-image: url("./share.svg");
+  mask-image: url("./share.svg");
+}
+
+.lum-icon--heart {
+  -webkit-mask-image: url("./heart.svg");
+  mask-image: url("./heart.svg");
+}
+
+.lum-icon--message {
+  -webkit-mask-image: url("./message.svg");
+  mask-image: url("./message.svg");
+}
+
+.lum-icon--arrow-right {
+  -webkit-mask-image: url("./arrow-right.svg");
+  mask-image: url("./arrow-right.svg");
+}
+
+.lum-icon--arrow-right-tight {
+  -webkit-mask-image: url("./arrow-right-tight.svg");
+  mask-image: url("./arrow-right-tight.svg");
+}
+
+.lum-icon--briefcase {
+  -webkit-mask-image: url("./briefcase.svg");
+  mask-image: url("./briefcase.svg");
+}
+
+.lum-icon--calendar-date {
+  -webkit-mask-image: url("./calendar-date.svg");
+  mask-image: url("./calendar-date.svg");
+}
+
+.lum-icon--cart {
+  -webkit-mask-image: url("./cart.svg");
+  mask-image: url("./cart.svg");
+}
+
+.lum-icon--chevron-left {
+  -webkit-mask-image: url("./chevron-left.svg");
+  mask-image: url("./chevron-left.svg");
+}
+
+.lum-icon--chevron-right {
+  -webkit-mask-image: url("./chevron-right.svg");
+  mask-image: url("./chevron-right.svg");
+}
+
+.lum-icon--clipboard-check {
+  -webkit-mask-image: url("./clipboard-check.svg");
+  mask-image: url("./clipboard-check.svg");
+}
+
+.lum-icon--cube {
+  -webkit-mask-image: url("./cube.svg");
+  mask-image: url("./cube.svg");
+}
+
+.lum-icon--dollar-circle {
+  -webkit-mask-image: url("./dollar-circle.svg");
+  mask-image: url("./dollar-circle.svg");
+}
+
+.lum-icon--facebook {
+  -webkit-mask-image: url("./facebook.svg");
+  mask-image: url("./facebook.svg");
+}
+
+.lum-icon--file-chart {
+  -webkit-mask-image: url("./file-chart.svg");
+  mask-image: url("./file-chart.svg");
+}
+
+.lum-icon--focus {
+  -webkit-mask-image: url("./focus.svg");
+  mask-image: url("./focus.svg");
+}
+
+.lum-icon--instagram {
+  -webkit-mask-image: url("./instagram.svg");
+  mask-image: url("./instagram.svg");
+}
+
+.lum-icon--linkedin {
+  -webkit-mask-image: url("./linkedin.svg");
+  mask-image: url("./linkedin.svg");
+}
+
+.lum-icon--mail {
+  -webkit-mask-image: url("./mail.svg");
+  mask-image: url("./mail.svg");
+}
+
+.lum-icon--phone {
+  -webkit-mask-image: url("./phone.svg");
+  mask-image: url("./phone.svg");
+}
+
+.lum-icon--screwdriver-bolt {
+  -webkit-mask-image: url("./screwdriver-bolt.svg");
+  mask-image: url("./screwdriver-bolt.svg");
+}
+
+.lum-icon--search {
+  -webkit-mask-image: url("./search.svg");
+  mask-image: url("./search.svg");
+}
+
+.lum-icon--sink {
+  -webkit-mask-image: url("./sink.svg");
+  mask-image: url("./sink.svg");
+}
+
+.lum-icon--tag {
+  -webkit-mask-image: url("./tag.svg");
+  mask-image: url("./tag.svg");
+}
+
+.lum-icon--umbrella {
+  -webkit-mask-image: url("./umbrella.svg");
+  mask-image: url("./umbrella.svg");
+}
+
+.lum-icon--user {
+  -webkit-mask-image: url("./user.svg");
+  mask-image: url("./user.svg");
+}
+
+.lum-icon--water-heater {
+  -webkit-mask-image: url("./water-heater.svg");
+  mask-image: url("./water-heater.svg");
+}
+
+.lum-icon--x-twitter {
+  -webkit-mask-image: url("./x-twitter.svg");
+  mask-image: url("./x-twitter.svg");
+}
+
+.lum-icon--youtube {
+  -webkit-mask-image: url("./youtube.svg");
+  mask-image: url("./youtube.svg");
+}
+.lum-icon--close {
+  -webkit-mask-image: url("./close.svg");
+  mask-image: url("./close.svg");
+}
+.lum-icon--clear {
+  -webkit-mask-image: url("./clear.svg");
+  mask-image: url("./clear.svg");
+}
+
+/* ---- added for the fashion design ---- */
+.lum-icon--menu         { -webkit-mask-image: url("./menu.svg");         mask-image: url("./menu.svg"); }
+.lum-icon--chevron-down { -webkit-mask-image: url("./chevron-down.svg"); mask-image: url("./chevron-down.svg"); }
+.lum-icon--filter       { -webkit-mask-image: url("./filter.svg");       mask-image: url("./filter.svg"); }
+.lum-icon--sort         { -webkit-mask-image: url("./sort.svg");         mask-image: url("./sort.svg"); }
