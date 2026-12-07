@@ -27,18 +27,18 @@
   --lum-root-max: 200%;               /* cap for the root (200% = 32px). Lower it to e.g. 150% (24px) to cap */
 
   /* ---- colours (FLumera palette — replace the primary ramp with this brand's colour) ---- */
-  --lum-primary-1: #ecf7ee;
-  --lum-primary-2: #c5e8cd;
-  --lum-primary-3: #9ed8ad;
-  --lum-primary-4: #74c78d;
-  --lum-primary-5: #41b66c;
-  --lum-primary-6: #15ae5c;
-  --lum-primary-7: #11974f;
-  --lum-primary-8: #086a36;
-  --lum-primary-9: #03411f;
-  --lum-primary-10: #011c0a;
-  --lum-primary: var(--lum-primary-6);
-  --lum-primary-ring: rgb(21 174 92 / .15);   /* focus / hover glow; keep in sync with --lum-primary */
+  --c-primary-1: #edf0f8;
+  --c-primary-2: #c5ccd9;
+  --c-primary-3: #9ea7bc;
+  --c-primary-4: #77829f;
+  --c-primary-5: #505d82;
+  --c-primary-6: #293865;
+  --c-primary-7: #232e56;
+  --c-primary-8: #1c2545;
+  --c-primary-9: #151c34;
+  --c-primary-10: #0e1323;
+  --c-primary: var(--c-primary-6);
+  --c-primary-ring: rgb(41 56 101 / .15);
 
   --lum-danger: #ff6666;
   --lum-success: #12b76a;
