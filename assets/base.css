@@ -47,6 +47,20 @@
   --lum-shop-dot: #5a31f4;
   --lum-info: #0c8ce9;
 
+
+   /*Secondary */
+  --c-secondary-1: #f8ecf1;
+  --c-secondary-2: #e0c8d0;
+  --c-secondary-3: #c9a2b1;
+  --c-secondary-4: #b27c92;
+  --c-secondary-5: #9b5673;
+  --c-secondary-6: #843054;
+  --c-secondary-7: #6f2744;
+  --c-secondary-8: #581f36;
+  --c-secondary-9: #411728;
+  --c-secondary-10: #2a0f1a;
+  --c-secondary: var(--c-secondary-6);
+
   --n-0-c: #ffffff;
   --n-1-c: #fafafa;
   --n-2-c: #f5f5f5;
