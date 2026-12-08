@@ -40,14 +40,6 @@
   --c-primary: var(--c-primary-6);
   --c-primary-ring: rgb(41 56 101 / .15);
 
-  --lum-danger: #ff6666;
-  --lum-success: #12b76a;
-  --lum-star: #faad14;
-  --lum-shop: #5433eb;
-  --lum-shop-dot: #5a31f4;
-  --lum-info: #0c8ce9;
-
-
    /*Secondary */
   --c-secondary-1: #f8ecf1;
   --c-secondary-2: #e0c8d0;
@@ -74,6 +66,54 @@
   --n-10-c: #000000;
 
   --border-c: var(--n-5-c);
+  /* ---- functional colors ---- */
+  --c-link: #1677ff;
+  --c-warning: #faad14;
+  --c-success: #1ac48b;
+  --c-error: #ff4d4f;
+
+  /* ---- light transparent colors ---- */
+  --c-light-transparent-5: rgba(255, 255, 255, 0.05);
+  --c-light-transparent-10: rgba(255, 255, 255, 0.1);
+  --c-light-transparent-15: rgba(255, 255, 255, 0.15);
+  --c-light-transparent-20: rgba(255, 255, 255, 0.2);
+  --c-light-transparent-25: rgba(255, 255, 255, 0.25);
+  --c-light-transparent-30: rgba(255, 255, 255, 0.3);
+  --c-light-transparent-35: rgba(255, 255, 255, 0.35);
+  --c-light-transparent-40: rgba(255, 255, 255, 0.45);
+  --c-light-transparent-45: rgba(255, 255, 255, 0.45);
+  --c-light-transparent-50: rgba(255, 255, 255, 0.5);
+  --c-light-transparent-55: rgba(255, 255, 255, 0.55);
+  --c-light-transparent-60: rgba(255, 255, 255, 0.6);
+  --c-light-transparent-65: rgba(255, 255, 255, 0.65);
+  --c-light-transparent-70: rgba(255, 255, 255, 0.7);
+  --c-light-transparent-75: rgba(255, 255, 255, 0.75);
+  --c-light-transparent-80: rgba(255, 255, 255, 0.8);
+  --c-light-transparent-85: rgba(255, 255, 255, 0.85);
+  --c-light-transparent-90: rgba(255, 255, 255, 0.9);
+  --c-light-transparent-95: rgba(255, 255, 255, 0.95);
+
+  /* ---- dark transparent colors ---- */
+  --c-dark-transparent-5: rgba(0, 0, 0, 0.05);
+  --c-dark-transparent-10: rgba(0, 0, 0, 0.1);
+  --c-dark-transparent-15: rgba(0, 0, 0, 0.15);
+  --c-dark-transparent-20: rgba(0, 0, 0, 0.2);
+  --c-dark-transparent-25: rgba(0, 0, 0, 0.25);
+  --c-dark-transparent-30: rgba(0, 0, 0, 0.3);
+  --c-dark-transparent-35: rgba(0, 0, 0, 0.35);
+  --c-dark-transparent-40: rgba(0, 0, 0, 0.45);
+  --c-dark-transparent-45: rgba(0, 0, 0, 0.45);
+  --c-dark-transparent-50: rgba(0, 0, 0, 0.5);
+  --c-dark-transparent-55: rgba(0, 0, 0, 0.55);
+  --c-dark-transparent-60: rgba(0, 0, 0, 0.6);
+  --c-dark-transparent-65: rgba(0, 0, 0, 0.65);
+  --c-dark-transparent-70: rgba(0, 0, 0, 0.7);
+  --c-dark-transparent-75: rgba(0, 0, 0, 0.75);
+  --c-dark-transparent-80: rgba(0, 0, 0, 0.8);
+  --c-dark-transparent-85: rgba(0, 0, 0, 0.85);
+  --c-dark-transparent-90: rgba(0, 0, 0, 0.9);
+  --c-dark-transparent-95: rgba(0, 0, 0, 0.95);
+
   --lum-surface: #f4f4f4;            /* product card background in the design */
 
   /* ---- fonts ---- */
