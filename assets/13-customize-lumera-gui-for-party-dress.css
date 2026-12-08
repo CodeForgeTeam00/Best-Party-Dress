@@ -1,0 +1,58 @@
+/* TODO: Switch - responsive color swatches. */
+.c-bpd-swatches {
+  --c-bpd-swatch-size: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+@media (min-width: 64rem) {
+  .c-bpd-swatches { --c-bpd-swatch-size: 2rem; }
+}
+
+.c-bpd-swatch {
+  --c-bpd-chip-size: var(--c-bpd-swatch-size);
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+}
+
+.c-bpd-swatch::before {
+  content: "";
+  inline-size: var(--c-bpd-chip-size);
+  block-size: var(--c-bpd-chip-size);
+  border-radius: 50%;
+  background-color: var(--c-bpd-swatch-color, var(--n-4-c));
+  box-shadow: 0 0 0 0.0625rem var(--c-dark-transparent-15);
+}
+
+.c-bpd-swatch[aria-pressed="true"] {
+  --c-bpd-chip-size: calc(var(--c-bpd-swatch-size) - 0.25rem);
+  inline-size: calc(var(--c-bpd-swatch-size) + 0.25rem);
+  block-size: calc(var(--c-bpd-swatch-size) + 0.25rem);
+  padding: 0.125rem;
+  border: 0.0625rem solid var(--n-10-c);
+  background-color: var(--n-0-c);
+}
+
+.c-bpd-swatch[aria-pressed="true"]::before {
+  box-shadow: none;
+}
+
+.c-bpd-swatch:focus-visible {
+  outline: 0.125rem solid var(--n-10-c);
+  outline-offset: 0.25rem;
+}
+
+.c-bpd-swatch:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.c-bpd-swatch[value="green"]  { --c-bpd-swatch-color: #1aa91f; }
+.c-bpd-swatch[value="teal"]   { --c-bpd-swatch-color: #1991a5; }
+.c-bpd-swatch[value="purple"] { --c-bpd-swatch-color: #7e179d; }
+.c-bpd-swatch[value="blue"]   { --c-bpd-swatch-color: #185ca0; }
+.c-bpd-swatch[value="gold"]   { --c-bpd-swatch-color: #ab751b; }
