@@ -1,6 +1,6 @@
 /* TODO: Switch - responsive color swatches. */
-.c-bpd-swatches {
-  --c-bpd-swatch-size: 1.25rem;
+.c-swatches {
+  --c-swatch-size: 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -8,51 +8,101 @@
 }
 
 @media (min-width: 64rem) {
-  .c-bpd-swatches { --c-bpd-swatch-size: 2rem; }
+  .c-swatches { --c-swatch-size: 2rem; }
 }
 
-.c-bpd-swatch {
-  --c-bpd-chip-size: var(--c-bpd-swatch-size);
+.c-swatch {
+  --c-chip-size: var(--c-swatch-size);
   display: grid;
   place-items: center;
   flex: none;
   border-radius: 50%;
 }
 
-.c-bpd-swatch::before {
+.c-swatch::before {
   content: "";
-  inline-size: var(--c-bpd-chip-size);
-  block-size: var(--c-bpd-chip-size);
+  inline-size: var(--c-chip-size);
+  block-size: var(--c-chip-size);
   border-radius: 50%;
-  background-color: var(--c-bpd-swatch-color, var(--n-4-c));
+  background-color: var(--c-swatch-color, var(--n-4-c));
   box-shadow: 0 0 0 0.0625rem var(--c-dark-transparent-15);
 }
 
-.c-bpd-swatch[aria-pressed="true"] {
-  --c-bpd-chip-size: calc(var(--c-bpd-swatch-size) - 0.25rem);
-  inline-size: calc(var(--c-bpd-swatch-size) + 0.25rem);
-  block-size: calc(var(--c-bpd-swatch-size) + 0.25rem);
+.c-swatch[aria-pressed="true"] {
+  --c-chip-size: calc(var(--c-swatch-size) - 0.25rem);
+  inline-size: calc(var(--c-swatch-size) + 0.25rem);
+  block-size: calc(var(--c-swatch-size) + 0.25rem);
   padding: 0.125rem;
   border: 0.0625rem solid var(--n-10-c);
   background-color: var(--n-0-c);
 }
 
-.c-bpd-swatch[aria-pressed="true"]::before {
+.c-swatch[aria-pressed="true"]::before {
   box-shadow: none;
 }
 
-.c-bpd-swatch:focus-visible {
+.c-swatch:focus-visible {
   outline: 0.125rem solid var(--n-10-c);
   outline-offset: 0.25rem;
 }
 
-.c-bpd-swatch:disabled {
+.c-swatch:disabled {
   opacity: 0.5;
   cursor: default;
 }
 
-.c-bpd-swatch[value="green"]  { --c-bpd-swatch-color: #1aa91f; }
-.c-bpd-swatch[value="teal"]   { --c-bpd-swatch-color: #1991a5; }
-.c-bpd-swatch[value="purple"] { --c-bpd-swatch-color: #7e179d; }
-.c-bpd-swatch[value="blue"]   { --c-bpd-swatch-color: #185ca0; }
-.c-bpd-swatch[value="gold"]   { --c-bpd-swatch-color: #ab751b; }
+.c-swatch[value="green"]  { --c-swatch-color: #1aa91f; }
+.c-swatch[value="teal"]   { --c-swatch-color: #1991a5; }
+.c-swatch[value="purple"] { --c-swatch-color: #7e179d; }
+.c-swatch[value="blue"]   { --c-swatch-color: #185ca0; }
+.c-swatch[value="gold"]   { --c-swatch-color: #ab751b; }
+
+/* TODO: Button - primary, secondary, and transparent. */
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--c-primary);
+  color: var(--n-0-c);
+  font-size: var(--lum-text-lg);
+  line-height: var(--lum-text-lg-lh);
+  font-weight: var(--lum-w-body);
+  transition: background-color var(--lum-ease), color var(--lum-ease), box-shadow var(--lum-ease);
+}
+
+.c-button--secondary {
+  background-color: var(--c-secondary);
+}
+
+.c-button--transparent {
+  background-color: var(--c-light-transparent-90);
+  color: var(--n-10-c);
+  box-shadow: inset 0 0 0 0.0625rem var(--border-c);
+  backdrop-filter: blur(0.125rem);
+}
+
+.c-button:hover:not(:disabled) {
+  background-color: var(--c-secondary);
+  color: var(--n-0-c);
+  box-shadow: none;
+}
+
+.c-button--secondary:hover:not(:disabled) {
+  background-color: var(--c-secondary-7);
+}
+
+.c-button:disabled {
+  background-color: var(--n-4-c);
+  color: var(--n-7-c);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.c-button:focus-visible {
+  outline: 0.125rem solid var(--c-primary);
+  outline-offset: 0.125rem;
+}
