@@ -67,3 +67,168 @@
     grid-template-columns: 9.5rem 1fr;
   }
 }
+
+/* Font families, weights, and mobile type scale */
+:root {
+  --c-font: "Instrument Sans", sans-serif;
+  --c-font-poppins: "Poppins", sans-serif;
+  --c-font-future: "Test The Future", sans-serif;
+  --c-font-futura: "Futura LT", sans-serif;
+  --c-w-regular: 400;
+  --c-w-medium: 500;
+  --c-w-bold: 700;
+
+  --c-blog-title: 1.601875rem;   --c-blog-title-lh: 3.5rem;  /* 25.63px / 56px */
+  --c-blog-h1: 1.601875rem;      --c-blog-h1-lh: 3.25rem;  /* 25.63px / 52px */
+  --c-blog-h2: 1.42375rem;       --c-blog-h2-lh: 3rem;  /* 22.78px / 48px */
+  --c-blog-h3: 1.265625rem;      --c-blog-h3-lh: 2.75rem;  /* 20.25px / 44px */
+  --c-blog-h4: 1.125rem;         --c-blog-h4-lh: 2.5rem;  /* 18px / 40px */
+  --c-blog-h5: 1rem;             --c-blog-h5-lh: 2rem;  /* 16px / 32px */
+  --c-blog-h6: 0.88875rem;       --c-blog-h6-lh: 1.75rem;  /* 14.22px / 28px */
+  --c-blog-body: 0.88875rem;     --c-blog-body-lh: 2rem;  /* 14.22px / 32px */
+  --c-blog-body-sm: 0.79rem;     --c-blog-body-sm-lh: 1.25rem;  /* 12.64px / 20px */
+  --c-blog-body-sm-bold-lh: 1.25rem;  /* 20px */
+
+  --c-input-button-2xl: 1.125rem;    --c-input-button-2xl-lh: 2.25rem;  /* 18px / 36px */
+  --c-input-button-xl: 1rem;         --c-input-button-xl-lh: 2rem;  /* 16px / 32px */
+  --c-input-button-lg: 0.88875rem;   --c-input-button-lg-lh: 1.75rem;  /* 14.22px / 28px */
+  --c-input-button-md: 0.79rem;      --c-input-button-md-lh: 1.5rem;  /* 12.64px / 24px */
+  --c-input-button-sm: 0.7025rem;    --c-input-button-sm-lh: 1.4375rem;  /* 11.24px / 23px */
+  --c-input-button-xs: 0.624375rem;  --c-input-button-xs-lh: 1rem;  /* 9.99px / 16px */
+
+  --c-label: 0.624375rem;       --c-label-lh: 1rem;  /* 9.99px / 16px */
+  --c-link: 0.79rem;            --c-link-lh: 1.25rem;  /* 12.64px / 20px */
+  --c-card-tag: 0.7025rem;      --c-card-tag-lh: 1.25rem;  /* 11.24px / 20px */
+  --c-card-caption: 0.79rem;    --c-card-caption-lh: 1.25rem;  /* 12.64px / 20px */
+  --c-card-subtitle-md: 0.79rem; --c-card-subtitle-md-lh: 1.25rem;  /* 12.64px / 20px */
+  --c-card-subtitle-lg: 0.88875rem; --c-card-subtitle-lg-lh: 1.75rem;  /* 14.22px / 28px */
+  --c-card-title-md: 0.88875rem; --c-card-title-md-lh: 1.75rem;  /* 14.22px / 28px */
+  --c-card-title-lg: 1rem;      --c-card-title-lg-lh: 2rem;  /* 16px / 32px */
+  --c-card-title-lg-w: var(--c-w-bold);
+
+  --c-heading-font: var(--c-font-poppins);
+  --c-h-lg: 1.42375rem;  --c-h-lg-lh: 2.5rem;  /* 22.78px / 40px */
+  --c-h-md: 1.265625rem; --c-h-md-lh: 2.25rem;  /* 20.25px / 36px */
+  --c-h-sm: 1.125rem;    --c-h-sm-lh: 2rem;  /* 18px / 32px */
+  --c-h-xs: 1rem;        --c-h-xs-lh: 2rem;  /* 16px / 32px */
+
+  --c-text-2xl-font: var(--c-font-future);
+  --c-text-xs-font: var(--c-font-future);
+  --c-text-2xl: 1.125rem;  --c-text-2xl-lh: 2.25rem;  /* 18px / 36px */
+  --c-text-lg: 1rem;       --c-text-lg-lh: 2rem;  /* 16px / 32px */
+  --c-text-md: 0.88875rem; --c-text-md-lh: 1.75rem;  /* 14.22px / 28px */
+  --c-text-sm: 0.79rem;    --c-text-sm-lh: 1.5rem;  /* 12.64px / 24px */
+  --c-text-xs: 0.7025rem;  --c-text-xs-lh: 1.25rem;  /* 11.24px / 20px */
+}
+
+/* Desktop type scale */
+@media (min-width: 64rem) {
+  :root {
+    --c-blog-title: 2.0275rem;  /* 32.44px */
+    --c-blog-h1: 2.0275rem;  /* 32.44px */
+    --c-blog-h2: 1.801875rem;  /* 28.83px */
+    --c-blog-h3: 1.601875rem;  /* 25.63px */
+    --c-blog-h4: 1.42375rem;  /* 22.78px */
+    --c-blog-h5: 1.265625rem;  --c-blog-h5-lh: 2.25rem;  /* 20.25px / 36px */
+    --c-blog-h6: 1.125rem;     --c-blog-h6-lh: 2rem;  /* 18px / 32px */
+    --c-blog-body: 1.125rem;   --c-blog-body-lh: 2.75rem;  /* 18px / 44px */
+    --c-blog-body-sm: 1rem;    --c-blog-body-sm-lh: 2rem;  /* 16px / 32px */
+    --c-blog-body-sm-bold-lh: 1.75rem;  /* 28px */
+
+    --c-label: 0.7025rem;         --c-label-lh: 1.25rem;  /* 11.24px / 20px */
+    --c-link: 0.88875rem;         --c-link-lh: 1.75rem;  /* 14.22px / 28px */
+    --c-card-tag: 0.79rem;  /* 12.64px */
+    --c-card-caption: 0.88875rem; --c-card-caption-lh: 1.75rem;  /* 14.22px / 28px */
+    --c-card-subtitle-md: 0.88875rem; --c-card-subtitle-md-lh: 1.75rem;  /* 14.22px / 28px */
+    --c-card-subtitle-lg: 1rem;   --c-card-subtitle-lg-lh: 2rem;  /* 16px / 32px */
+    --c-card-title-md: 1rem;      --c-card-title-md-lh: 2rem;  /* 16px / 32px */
+    --c-card-title-lg: 1.125rem;  /* 18px */
+    --c-card-title-lg-w: var(--c-w-medium);
+
+    --c-heading-font: var(--c-font-future);
+    --c-h-lg: 2.565625rem; --c-h-lg-lh: 4.5rem;  /* 41.05px / 72px */
+    --c-h-md: 2.0275rem;   --c-h-md-lh: 3.5rem;  /* 32.44px / 56px */
+    --c-h-sm: 1.42375rem;  --c-h-sm-lh: 2.5rem;  /* 22.78px / 40px */
+    --c-h-xs: 1.265625rem; --c-h-xs-lh: 2.25rem;  /* 20.25px / 36px */
+
+    --c-text-2xl-font: var(--c-font-futura);
+    --c-text-xs-font: var(--c-font-futura);
+    --c-text-2xl: 1.265625rem; --c-text-2xl-lh: 2.5rem;  /* 20.25px / 40px */
+    --c-text-lg: 1.125rem;     --c-text-lg-lh: 2.25rem;  /* 18px / 36px */
+    --c-text-md: 1rem;         --c-text-md-lh: 2rem;  /* 16px / 32px */
+    --c-text-sm: 0.88875rem;   --c-text-sm-lh: 1.75rem;  /* 14.22px / 28px */
+    --c-text-xs: 0.79rem;      --c-text-xs-lh: 1.5rem;  /* 12.64px / 24px */
+  }
+}
+
+/* Typography classes */
+.c-blog-title, .c-blog-h1, .c-blog-h2, .c-blog-h3,
+.c-blog-h4, .c-blog-h5, .c-blog-h6, .c-blog-body, .c-blog-body-bold,
+.c-blog-body-sm, .c-blog-body-sm-bold {
+  font-family: var(--c-font-poppins);
+  font-weight: var(--c-w-bold);
+}
+
+.c-blog-body, .c-blog-body-sm { font-weight: var(--c-w-medium); }
+.c-blog-title { font-size: var(--c-blog-title); line-height: var(--c-blog-title-lh); }
+.c-blog-h1 { font-size: var(--c-blog-h1); line-height: var(--c-blog-h1-lh); }
+.c-blog-h2 { font-size: var(--c-blog-h2); line-height: var(--c-blog-h2-lh); }
+.c-blog-h3 { font-size: var(--c-blog-h3); line-height: var(--c-blog-h3-lh); }
+.c-blog-h4 { font-size: var(--c-blog-h4); line-height: var(--c-blog-h4-lh); }
+.c-blog-h5 { font-size: var(--c-blog-h5); line-height: var(--c-blog-h5-lh); }
+.c-blog-h6 { font-size: var(--c-blog-h6); line-height: var(--c-blog-h6-lh); }
+.c-blog-body, .c-blog-body-bold { font-size: var(--c-blog-body); line-height: var(--c-blog-body-lh); }
+.c-blog-body-sm { font-size: var(--c-blog-body-sm); line-height: var(--c-blog-body-sm-lh); }
+.c-blog-body-sm-bold { font-size: var(--c-blog-body-sm); line-height: var(--c-blog-body-sm-bold-lh); }
+
+.c-input-button-2xl, .c-input-button-xl, .c-input-button-lg,
+.c-input-button-md, .c-input-button-sm, .c-input-button-xs {
+  font-family: var(--c-font-future);
+  font-weight: var(--c-w-regular);
+}
+
+.c-input-button-2xl { font-size: var(--c-input-button-2xl); line-height: var(--c-input-button-2xl-lh); }
+.c-input-button-xl { font-size: var(--c-input-button-xl); line-height: var(--c-input-button-xl-lh); }
+.c-input-button-lg { font-size: var(--c-input-button-lg); line-height: var(--c-input-button-lg-lh); }
+.c-input-button-md { font-size: var(--c-input-button-md); line-height: var(--c-input-button-md-lh); }
+.c-input-button-sm { font-size: var(--c-input-button-sm); line-height: var(--c-input-button-sm-lh); }
+.c-input-button-xs { font-size: var(--c-input-button-xs); line-height: var(--c-input-button-xs-lh); }
+
+.c-label, .c-link, .c-card-tag, .c-card-caption,
+.c-card-subtitle-md, .c-card-subtitle-lg,
+.c-card-title-md-bold, .c-card-title-lg, .c-card-title-lg-bold {
+  font-family: var(--c-font);
+  font-weight: var(--c-w-medium);
+}
+
+.c-label { font-size: var(--c-label); line-height: var(--c-label-lh); }
+.c-link { font-size: var(--c-link); line-height: var(--c-link-lh); }
+.c-card-tag { font-size: var(--c-card-tag); line-height: var(--c-card-tag-lh); }
+.c-card-caption { font-size: var(--c-card-caption); line-height: var(--c-card-caption-lh); }
+.c-card-subtitle-md { font-size: var(--c-card-subtitle-md); line-height: var(--c-card-subtitle-md-lh); }
+.c-card-subtitle-lg { font-size: var(--c-card-subtitle-lg); line-height: var(--c-card-subtitle-lg-lh); }
+.c-card-title-md-bold { font-size: var(--c-card-title-md); line-height: var(--c-card-title-md-lh); }
+.c-card-title-lg, .c-card-title-lg-bold { font-size: var(--c-card-title-lg); line-height: var(--c-card-title-lg-lh); }
+.c-card-title-lg { font-weight: var(--c-card-title-lg-w); }
+.c-card-title-md-bold, .c-card-title-lg-bold { font-weight: var(--c-w-bold); }
+
+.c-h-lg, .c-h-md, .c-h-sm, .c-h-xs {
+  font-family: var(--c-heading-font);
+  font-weight: var(--c-w-medium);
+}
+
+.c-h-lg { font-size: var(--c-h-lg); line-height: var(--c-h-lg-lh); }
+.c-h-md { font-size: var(--c-h-md); line-height: var(--c-h-md-lh); }
+.c-h-sm { font-size: var(--c-h-sm); line-height: var(--c-h-sm-lh); }
+.c-h-xs { font-size: var(--c-h-xs); line-height: var(--c-h-xs-lh); }
+
+.c-text-2xl, .c-text-lg, .c-text-md, .c-text-sm, .c-text-xs {
+  font-family: var(--c-font-future);
+  font-weight: var(--c-w-regular);
+}
+
+.c-text-2xl { font-family: var(--c-text-2xl-font); font-size: var(--c-text-2xl); line-height: var(--c-text-2xl-lh); }
+.c-text-lg { font-size: var(--c-text-lg); line-height: var(--c-text-lg-lh); }
+.c-text-md { font-size: var(--c-text-md); line-height: var(--c-text-md-lh); }
+.c-text-sm { font-size: var(--c-text-sm); line-height: var(--c-text-sm-lh); }
+.c-text-xs { font-family: var(--c-text-xs-font); font-size: var(--c-text-xs); line-height: var(--c-text-xs-lh); }
