@@ -106,3 +106,39 @@
   outline: 0.125rem solid var(--c-primary);
   outline-offset: 0.125rem;
 }
+
+/* TODO: Breadcrumb */
+.c-breadcrumb__list,
+.c-breadcrumb__list > li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.c-breadcrumb__list {
+  flex-wrap: wrap;
+  color: var(--n-6-c);
+  font-family: "Test The Future", var(--lum-font);
+  font-size: 0.79rem;
+  font-weight: 400;
+  line-height: var(--lum-text-sm-lh);
+}
+
+.c-breadcrumb__list > li + li::before {
+  content: "";
+  block-size: 0.75rem;
+  border-inline-start: 0.0625rem solid currentColor;
+}
+
+.c-breadcrumb a {
+  transition: color var(--lum-ease);
+}
+
+.c-breadcrumb a:is(:hover, :focus-visible) {
+  color: var(--c-secondary-6);
+}
+
+.c-breadcrumb a:focus-visible {
+  outline: 0.125rem solid var(--c-secondary-6);
+  outline-offset: 0.125rem;
+}
