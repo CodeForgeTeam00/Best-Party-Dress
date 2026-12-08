@@ -48,14 +48,14 @@
 
   /* lock page scroll while any overlay (drawer / modal) is open */
   Lum.syncScrollLock = function () {
-    var open = document.querySelector('[data-filter-drawer][data-open], .lum-modal[data-open]');
+    var open = document.querySelector('[data-filter-drawer][data-open], .c-modal[data-open]');
     document.documentElement.style.overflow = open ? 'hidden' : '';
   };
 })();
 
 /* ---------- show more text ---------- */
-Lum.register('.lum-showmore', function (el) {
-  var btn = el.querySelector('[data-toggle]');
+Lum.register('.c-showmore', function (el) {
+  var btn = el.querySelector('.c-showmore__toggle');
   if (!btn) return;
   btn.addEventListener('click', function () {
     var open = el.toggleAttribute('data-expanded');
@@ -104,14 +104,12 @@ Lum.register('[data-range]', function (root) {
 });
 
 /* ---------- colour swatches (single select) ---------- */
-Lum.register('.lum-swatches', function (group) {
+Lum.register('.c-swatches', function (group) {
   group.addEventListener('click', function (e) {
-    var btn = e.target.closest('.lum-swatch');
-    if (!btn || btn.disabled || btn.classList.contains('disabled')) return;
-    group.querySelectorAll('.lum-swatch').forEach(function (s) {
-      var chip = s.querySelector('.lum-swatch__chip');
-      if (chip) chip.classList.toggle('is-selected', s === btn);
-      s.setAttribute('aria-pressed', s === btn ? 'true' : 'false');
+    var selected = e.target.closest('.c-swatch');
+    if (!selected || selected.disabled) return;
+    group.querySelectorAll('.c-swatch').forEach(function (swatch) {
+      swatch.setAttribute('aria-pressed', String(swatch === selected));
     });
   });
 });
@@ -179,7 +177,7 @@ Lum.register('[data-pswiper]', function (el) {
   });
 });
 
-/* ---------- delegated: accordion, drawer, modal, steps, copy ---------- */
+/* ---------- delegated: drawer, modal, steps, copy ---------- */
 (function () {
   'use strict';
 
@@ -217,18 +215,13 @@ Lum.register('[data-pswiper]', function (el) {
     var t = e.target;
     var el;
 
-    if ((el = t.closest('[data-accordion-toggle]'))) {
-      var item = el.closest('[data-accordion-item]');
-      if (item) el.setAttribute('aria-expanded', item.toggleAttribute('data-open') ? 'true' : 'false');
-      return;
-    }
     if ((el = t.closest('[data-filter-open]'))) { openDrawer(el); return; }
     if ((el = t.closest('[data-filter-close]'))) { closeDrawer(el.closest('[data-filter-drawer]')); return; }
     if ((el = t.closest('[data-modal-open]'))) { openModal(el.getAttribute('data-modal-open')); return; }
-    if ((el = t.closest('[data-modal-close]'))) { closeModal(el.closest('.lum-modal')); return; }
+    if ((el = t.closest('[data-modal-close]'))) { closeModal(el.closest('.c-modal')); return; }
 
     if ((el = t.closest('[data-step-next], [data-step-back]'))) {
-      var modal = el.closest('.lum-modal');
+      var modal = el.closest('.c-modal');
       var n = el.getAttribute(el.hasAttribute('data-step-next') ? 'data-step-next' : 'data-step-back');
       if (modal) modal.querySelectorAll('.lum-step').forEach(function (s) {
         s.classList.toggle('is-active', s.getAttribute('data-step') === n);
@@ -251,7 +244,7 @@ Lum.register('[data-pswiper]', function (el) {
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     document.querySelectorAll('[data-filter-drawer][data-open]').forEach(closeDrawer);
-    document.querySelectorAll('.lum-modal[data-open]').forEach(closeModal);
+    document.querySelectorAll('.c-modal[data-open]').forEach(closeModal);
   });
 
   /* theme editor: close overlays when their section is unloaded */

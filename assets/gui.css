@@ -1,0 +1,618 @@
+/* ==========================================================================
+   SWITCH (c-switch) — accessible toggle built on a real checkbox.
+   ========================================================================== */
+.c-switch {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        justify-content: space-between;
+    }
+.c-switch__input { position: absolute; opacity: 0; inline-size: 0; block-size: 0; }
+.c-switch__track {
+    position: relative;
+    inline-size: 2rem;
+    block-size: 1.125rem;
+    border-radius: 62.4375rem;
+    background: var(--n-4-c);
+    transition: background-color .2s ease;
+    flex-shrink: 0;
+}
+.c-switch__thumb {
+    position: absolute;
+    inset-block-start: 1px;
+    inset-inline-start: -1px;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 50%;
+    background: var(--n-0-c);
+    box-shadow: 0 1px 0.1875rem rgb(9 30 66 / .3);
+    transition: transform .2s ease;
+}
+.c-switch__input:checked + .c-switch__track { background: var(--c-primary); }
+.c-switch__input:checked + .c-switch__track .c-switch__thumb { transform: translateX(1rem) }
+.c-switch__input:focus-visible + .c-switch__track { outline: 0.125rem solid var(--c-primary); outline-offset: 0.125rem; }
+.c-switch__label { color: var(--n-9-c); font-size: var(--c-text-md); }
+
+/* ==========================================================================
+   CHECKBOX (c-check) — custom box on a real <input type=checkbox>.
+   Default: white bg, our border, small radius. Checked: primary + white tick.
+   ========================================================================== */
+.c-check { display: flex; align-items: center; gap: 0.625rem; cursor: pointer; justify-content: space-between }
+.c-check__input { position: absolute; opacity: 0; inline-size: 0; block-size: 0; }
+.c-check__box {
+    position: relative;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: 1px solid var(--border-c);
+    border-radius: 0.25rem;               /* slight round */
+    background: var(--n-0-c);        /* white */
+    flex-shrink: 0;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+/* tick (hidden until checked) */
+.c-check__box::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 45%;
+    inset-inline-start: 50%;
+    inline-size: 0.3125rem;
+    block-size: 0.625rem;
+    border: solid var(--n-0-c);     /* white tick */
+    border-width: 0 0.125rem 0.125rem 0;
+    transform: translate(-50%, -55%) rotate(45deg) scale(0);
+    transition: transform .15s ease;
+}
+.c-check__input:checked + .c-check__box {
+    background: var(--c-primary);
+    border-color: var(--c-primary);
+}
+.c-check__input:checked + .c-check__box::after { transform: translate(-50%, -55%) rotate(45deg) scale(1); }
+.c-check__input:focus-visible + .c-check__box { outline: 0.125rem solid var(--c-primary); outline-offset: 0.125rem; }
+.c-check__label { color: var(--n-9-c); font-size: var(--c-text-md); }
+/* ==========================================================================
+   DUAL RANGE (c-range) — two native range inputs stacked on one track.
+   Native <input type=range> has ONE thumb, so we overlay two and only let each
+   grab its own thumb (pointer-events juggled in CSS + JS clamps values).
+   ========================================================================== */
+.c-range__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-block-end: 1rem;
+}
+.c-range__field {
+    display: grid;
+    grid-template-columns: 2rem auto 0.625rem;
+    gap: 1rem;
+    align-items: center;
+}
+.c-range__field-label { inline-size: 2.5rem; color: var(--n-7-c); font-size: var(--c-text-sm); }
+.c-range__input {
+    width: 100%;
+    block-size: 2.75rem;
+    padding-inline: 1rem;
+    text-align: center;
+    background: var(--n-2-c);
+    border: 1px solid var(--n-4-c);
+    border-radius: 0.5rem;
+    font-size: var(--c-text-sm);
+    color: var(--n-10-c);
+    outline: none;
+}
+.c-range__input:focus { border-color: var(--c-primary); box-shadow: 0 0 0 0.1875rem var(--c-primary-ring); }
+.c-range__suffix { inline-size: 2.5rem; color: var(--n-7-c); font-size: var(--c-text-sm); }
+/* ==========================================================================
+   CATEGORY CARDS ROW (c-catrow) — single horizontal row, never wraps,
+   scrolls on overflow. Active card = primary border.
+   Private --_ tokens on the block; media query swaps values only. BP 1024.
+   ========================================================================== */
+/* ==========================================================================
+   FILTER SEARCH (c-fsearch) — small search that live-filters the list below
+   it (client-side). Pairs with c-check items. Matches on each item's text.
+   ========================================================================== */
+.c-fsearch {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    block-size: 3rem;
+    padding-inline: 1rem;
+    background: var(--n-1-c);
+    border: 1px solid var(--n-4-c);
+    border-radius: 0.625rem;
+
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.c-fsearch:focus-within { border-color: var(--c-primary); box-shadow: 0 0 0 0.1875rem var(--c-primary-ring); }
+.c-fsearch__icon { color: var(--n-7-c); flex-shrink: 0; }
+.c-fsearch__input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    outline: none;
+
+    font-size: var(--c-text-md);
+    color: var(--n-10-c);
+}
+.c-fsearch__input::placeholder { color: var(--n-6-c); }
+
+/* the list this search controls */
+.c-fsearch-list { display: flex; flex-direction: column; gap: 0.25rem; margin-block-start: 0.75rem; }
+.c-fsearch-list__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.625rem;
+
+    color: var(--n-9-c);
+    font-size: var(--c-text-md);
+}
+.c-fsearch-list__row[hidden] { display: none; }
+.c-fsearch__empty { padding-block: 0.75rem; color: var(--n-7-c); font-size: var(--c-text-sm); }
+.c-fsearch__empty[hidden] { display: none; }
+
+/* reuse the checkbox box look (compact) */
+.c-check__box2 { inline-size: 1.25rem; block-size: 1.25rem; border: 1px solid var(--border-c); border-radius: 0.25rem; background: var(--n-0-c); }
+.c-catrow {
+    --_card: 6.6875rem;    /* card width (mobile) */
+    --_img:  4rem;     /* image box (mobile) */
+    --_gap:  0.75rem;
+}
+@media screen and (min-width: 1024px) {
+    .c-catrow { --_card: 11.5rem; --_img: 5rem; --_gap: 1rem; }
+}
+
+.c-catrow__scroll {
+    display: flex;
+    flex-wrap: nowrap;              /* never wrap */
+    gap: var(--_gap);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-block: 0.25rem;            /* room so active border/shadow isn't clipped */
+}
+.c-catrow__scroll::-webkit-scrollbar { display: none; }
+
+.c-catcard {
+    flex: 0 0 var(--_card);
+    inline-size: var(--_card);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem;
+    border: 1px solid var(--n-4-c);
+    border-radius: 0.75rem;
+    background: var(--n-0-c);
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.c-catcard:hover { border-color: var(--c-primary); }
+.c-catcard.is-active {
+    border-color: var(--c-primary);
+    box-shadow: 0 0 0 0.1875rem rgba(21, 174, 92, .12);
+}
+.c-catcard__img {
+    inline-size: var(--_img);
+    block-size: var(--_img);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.c-catcard__img img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; }
+.c-catcard__name {
+    font-size: var(--c-text-sm);
+    color: var(--n-10-c);
+    text-align: center;
+    line-height: 1.875rem;
+}
+/* slider */
+.c-range__slider { position: relative; block-size: 1.5rem; }
+.c-range__rail {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    block-size: 0.25rem;
+    translate: 0 -50%;
+    background: var(--n-4-c);
+    border-radius: 62.4375rem;
+}
+.c-range__fill {
+    position: absolute;
+    inset-block-start: 50%;
+    block-size: 0.25rem;
+    translate: 0 -50%;
+    background: var(--c-primary);
+    border-radius: 62.4375rem;
+}
+.c-range__thumbs { position: absolute; inset: 0; }
+.c-range__thumbs input {
+    position: absolute;
+    inset-inline: 0;
+    inset-block: 0;
+    inline-size: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;   /* only the thumb is interactive (set below) */
+    -webkit-appearance: none;
+    appearance: none;
+}
+/* thumb styling — WebKit */
+.c-range__thumbs input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    pointer-events: auto;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: 50%;
+    background: var(--c-primary);
+    border: 0.125rem solid var(--n-0-c);
+    box-shadow: 0 1px 0.25rem rgb(9 30 66 / .3);
+    cursor: pointer;
+}
+/* thumb styling — Firefox */
+.c-range__thumbs input::-moz-range-thumb {
+    pointer-events: auto;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: 50%;
+    background: var(--c-primary);
+    border: 0.125rem solid var(--n-0-c);
+    box-shadow: 0 1px 0.25rem rgb(9 30 66 / .3);
+    cursor: pointer;
+}
+.c-range__ends { display: flex; justify-content: space-between; margin-block-start: 0.5rem; }
+.c-range__end { color: var(--n-7-c); font-size: var(--c-text-xs); }
+/* ==========================================================================
+   PAGINATION (c-pager)
+   Active page = solid primary. Prev/Next = primary text + chevron.
+   Disabled Prev/Next = muted, not clickable. "…" for skipped pages.
+   Logical properties, no !important. Chevron via lum-icon (left/right).
+   ========================================================================== */
+.c-pager__list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.c-pager__item { display: inline-flex; }
+
+/* number links */
+.c-pager__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--n-8-c);
+    font-size: var(--c-text-sm);
+    transition: background-color .2s ease, color .2s ease;
+}
+.c-pager__link:hover { background: var(--n-2-c); color: var(--n-10-c); }
+
+/* active page */
+.c-pager__item[aria-current="page"] .c-pager__link,
+.c-pager__link.is-active {
+    background: var(--c-primary);
+    color: var(--n-0-c);
+}
+
+/* ellipsis */
+.c-pager__gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.5rem;
+    block-size: 2.5rem;
+    color: var(--n-7-c);
+}
+
+/* prev / next */
+.c-pager__edge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    block-size: 2.5rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--c-primary);
+    font-size: var(--c-text-sm);
+    font-weight: 500;
+    transition: background-color .2s ease;
+}
+.c-pager__edge:hover { background: var(--n-2-c); }
+.c-pager__edge[aria-disabled="true"] {
+    color: var(--n-6-c);
+    pointer-events: none;
+}
+
+/* ---------- mobile: hide Previous label text, compress, show fewer numbers ---------- */
+@media screen and (max-width: 767px) {
+    .c-pager__list { gap: 0.125rem; }
+    .c-pager__link, .c-pager__gap { min-inline-size: 2.25rem; block-size: 2.25rem; padding-inline: 0.5rem; }
+    .c-pager__edge { block-size: 2.25rem; padding-inline: 0.5rem; }
+
+    /* Previous edge is hidden on mobile (like the design) */
+    .c-pager__item[data-role="prev"] { display: none; }
+
+    /* keep only: first page, last page, current (and its immediate neighbours),
+       and the ellipsis. Hide the rest. */
+    .c-pager__item[data-role="page"]:not([data-keep]) { display: none; }
+}
+
+/* ##### FLumera base.css: link, badge ##### */
+.c-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--c-primary);
+    text-decoration: none;
+}
+.c-text-link:is(:hover, :focus-visible) { color: var(--c-secondary-6); }
+
+/*=====================================================*/
+.c-badge {
+    min-inline-size: 1.25rem;
+    block-size: 1.25rem;
+    padding-inline: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-primary);
+    color: var(--n-0-c);
+    font-size: var(--c-text-xs);
+    font-weight: 500;
+    border-radius: 62.4375rem; }
+
+/* ##### FLumera base.css: view-more divider ##### */
+/* ==========================================================================
+   VIEW-MORE DIVIDER (c-viewmore) — centered button with a faint rule
+   running out to both edges. Rule is drawn with a flex line on each side.
+   ========================================================================== */
+.c-viewmore {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+    padding-block: 2rem;
+    font-family: var(--c-font);
+}
+.c-viewmore::before,
+.c-viewmore::after {
+    content: "";
+    flex: 1;                       /* each line fills the space to the edge */
+    block-size: 1px;
+    background: var(--n-4-c);
+}
+.c-viewmore__btn { flex: 0 0 auto; }  /* button keeps its size, lines flex */
+
+/* ##### FLumera base.css: filter drawer ##### */
+/* ==========================================================================
+   FILTER DRAWER (c-fdrawer) — mobile bottom sheet.
+   Layout: header (fixed) / content (scrolls) / footer (sticky).
+   Only the middle scrolls, so the two footer buttons always stay visible.
+   ========================================================================== */
+.c-fdrawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;              /* toggled to flex when open */
+    align-items: flex-end;      /* sheet sits at the bottom */
+}
+.c-fdrawer[data-open] { display: flex; }
+
+.c-fdrawer__backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgb(9 30 66 / .5);
+    cursor: pointer;
+}
+
+.c-fdrawer__panel {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    /* KEY FIX: max-height (a ceiling), not min-height. So content overflows and scrolls. */
+    max-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;     /* header / content / footer */
+    background: var(--n-0-c);
+    border-start-start-radius: 1rem;
+    border-start-end-radius: 1rem;
+    overflow: hidden;           /* radius clip; inner content does the scrolling */
+}
+
+/* grab handle */
+.c-fdrawer__handle {
+    inline-size: 2rem;
+    block-size: 0.25rem;
+    margin: 0.5rem auto 0.25rem;
+    border-radius: 62.4375rem;
+    background: var(--n-6-c);
+    flex-shrink: 0;
+}
+
+/* header (fixed) */
+.c-fdrawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem 1rem;
+    border-block-end: 1px solid var(--n-4-c);
+    flex-shrink: 0;
+}
+.c-fdrawer__title-wrap { display: inline-flex; align-items: center; gap: 0.5rem; }
+.c-fdrawer__title { margin: 0; font-size: var(--c-text-lg); font-weight: 700; color: var(--n-10-c); }
+.c-fdrawer__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border: 0;
+    background: transparent;
+    color: var(--n-9-c);
+    cursor: pointer;
+}
+
+/* content (the ONLY scrolling area) */
+.c-fdrawer__content {
+    flex: 1;
+    min-block-size: 0;          /* allows the flex child to actually shrink & scroll */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1rem;
+}
+
+/* footer (sticky at the bottom of the sheet) */
+.c-fdrawer__footer {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-block-start: 1px solid var(--n-4-c);
+    background: var(--n-0-c);
+    flex-shrink: 0;
+}
+.c-fdrawer__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border: 0;
+    background: transparent;
+    color:  #d64545;
+    font-family: var(--c-font);
+    font-size: var(--c-text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.c-fdrawer__apply {
+    flex: 1;
+    block-size: 3rem;
+    border: 0;
+    border-radius: 0.625rem;
+    background: var(--c-primary);
+    color: var(--n-0-c);
+    font-family: var(--c-font);
+    font-size: var(--c-text-md);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ##### FLumera modal.css: generic modal shell ##### */
+.c-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    &[data-open]{
+        display: flex;
+    }
+    @media (min-width: 1024px) {
+       align-items: center
+    }
+}
+.c-modal__overlay {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgb(9 30 66 / .5);
+    cursor: pointer;
+}
+.c-modal__panel {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    max-block-size: 92dvh;
+    overflow-y: auto;
+    background: var(--n-0-c);
+    border-start-start-radius: 1rem;
+    border-start-end-radius: 1rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    @media (min-width: 1024px) {
+        inline-size: min(31.25rem, calc(100vw - 3rem));
+        max-block-size: 88vh;
+        border-radius: 1rem;
+        padding: 4.5rem 2.5rem 2.5rem 2.5rem;
+    }
+}
+.c-modal__handle {
+    inline-size: 2rem;
+    block-size: 0.25rem;
+    margin: 0 auto 1rem;
+    border-radius: 62.4375rem;
+    background: var(--n-6-c);
+    @media (min-width: 1024px){
+        display: none
+    }
+}
+.c-modal__close {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem; block-size: 2rem;
+    border: 0;
+    z-index: 10;
+    color: var(--n-7-c);
+    cursor: pointer;
+}
+
+.c-modal__title {
+    margin: 0 0 0.25rem;
+    color: var(--n-10-c);
+}
+.c-modal__desc {
+    color: var(--n-7-c);
+    font-size: var(--c-text-sm);
+    line-height: 1.6;
+    display: none;
+    @media (min-width: 1024px) {
+        display: block;
+    }
+}
+
+/* Accordion colors inside the light filter drawer. */
+.c-fdrawer .c-accordion {
+  max-inline-size: none;
+  background-color: var(--n-0-c);
+  color: var(--n-10-c);
+}
+
+.c-fdrawer .c-accordion__summary {
+  box-shadow: inset 0 -0.0625rem var(--n-4-c);
+}
+
+.c-fdrawer .c-accordion__summary:focus-visible {
+  outline-color: var(--c-primary);
+}
+
+/* GUI preview */
+.c-gui-sec { padding-block: 3rem; border-block-end: 1px solid var(--border-c); }
+.c-gui-label { font-size: var(--c-text-xs); color: var(--n-7-c); font-family: ui-monospace, Menlo, Consolas, monospace; }
+.c-gui-table { inline-size: 100%; border-collapse: collapse; }
+.c-gui-table th, .c-gui-table td { text-align: start; padding: 0.75rem 1rem 0.75rem 0; border-block-end: 1px solid var(--border-c); vertical-align: baseline; }
+.c-gui-table th { font-size: var(--c-text-xs); color: var(--n-7-c); font-weight: 500; }
+.c-gui-table td.num { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--n-7-c); font-size: var(--c-text-sm); }
+.c-gui-chip { block-size: 3rem; border-radius: var(--lum-radius); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.c-gui-bar { block-size: 0.75rem; background: var(--c-primary-3); border-radius: 2px; }
+.c-gui-scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+.c-gui-scale div { padding: 1rem; background: var(--n-2-c); border-radius: var(--lum-radius); }
+.c-gui-scale b { display: block; font-size: var(--c-h-xs); line-height: 1.3; }
+.c-gui-scroll { overflow-x: auto; }
