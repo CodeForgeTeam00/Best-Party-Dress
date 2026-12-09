@@ -1,0 +1,99 @@
+/* TODO: Move the shared container to base.css. */
+.container {
+  inline-size: 100%;
+  max-inline-size: 120rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.header__main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 3.5rem;
+  padding-block: 0.5rem;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  inline-size: 9.5rem;
+  block-size: 4rem;
+  padding-inline: 0.25rem;
+}
+
+.header__search,
+.header__action {
+  position: relative;
+}
+
+.header__search > .c-input {
+  font: inherit;
+}
+
+.header__search-button,
+.header__action {
+  display: grid;
+  place-items: center;
+}
+
+.header__search-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 3.25rem;
+}
+
+.header__divider {
+  block-size: 2rem;
+  border-inline-start: 1px solid var(--border-c);
+}
+
+.header__count {
+  position: absolute;
+  inset-block-start: 0.0625rem;
+  inset-inline-end: -0.5rem;
+  min-inline-size: 1.25rem;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background-color: var(--c-secondary);
+  color: var(--n-0-c);
+  text-align: center;
+}
+
+.header__nav {
+  border-block: 1px solid var(--n-3-c);
+  background-color: var(--n-0-c);
+}
+
+.header__nav-list {
+  display: flex;
+  justify-content: safe center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.header__nav-link {
+  display: flex;
+  justify-content: center;
+  padding: calc(0.75rem - 1px) 0.25rem;
+  white-space: nowrap;
+}
+
+.header__nav-link--arrow-slot::after {
+  content: "";
+  inline-size: 1.5rem;
+}
+
+.header__nav-link--wide {
+  min-inline-size: 5.25rem;
+}
+
+.header__nav-link:hover {
+  color: var(--c-secondary-6);
+}
+
+.header__nav-link:focus-visible {
+  outline-offset: -2px;
+}
