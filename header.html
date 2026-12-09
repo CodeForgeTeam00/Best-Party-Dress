@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop Header | Best Party Dress</title>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/icons.css">
+  <link rel="stylesheet" href="assets/header.css">
+  <link rel="stylesheet" href="assets/lum-utilities.css">
+</head>
+<body>
+  <header class="header hidden lg:block">
+    <div class="container header__main">
+      <span class="header__logo c-card-subtitle-lg">Header Logo</span>
+
+      <form class="header__search c-input-button-xl" role="search" method="get">
+        <label class="sr-only c-input-button-xl" for="header-search">Search by dress or SKU</label>
+        <input class="c-input pe-14" id="header-search" type="search" name="q" placeholder="Search Dress or Sku" required>
+        <button class="header__search-button" type="submit" aria-label="Search">
+          <i class="lum-icon lum-icon--search" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="flex items-center justify-end gap-4">
+        <button class="header__action" type="button" disabled>
+          <i class="lum-icon lum-icon--shopping-bag" aria-hidden="true"></i>
+         <span class="header__count c-card-tag">0</span>
+        </button>
+        <span class="header__divider" aria-hidden="true"></span>
+        <button class="header__action" type="button" aria-label="Account" disabled>
+          <i class="lum-icon lum-icon--user" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="header__nav" aria-label="Dress categories">
+      <ul class="container header__nav-list">
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot header__nav-link--wide" href="?category=prom">Prom</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot" href="?category=evening">Evening</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot" href="?category=cocktail">Cocktail</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot" href="?category=contemporary">Contemporary</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot" href="?category=wedding">Wedding</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot" href="?category=homecoming">Homecoming</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot" href="?category=mother-of-the-bride">Mother of the Bride</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot" href="?category=wedding-guest">Wedding Guest</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg" href="?category=holiday">Holiday</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg" href="?category=kids-and-girls">Kids &amp; Girls</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg" href="?category=pageant">Pageant</a></li>
+        <li><a class="header__nav-link c-card-subtitle-lg header__nav-link--arrow-slot" href="?category=collections">Collections</a></li>
+      </ul>
+    </nav>
+  </header>
+</body>
+</html>
